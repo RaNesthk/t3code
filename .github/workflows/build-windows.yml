@@ -1,0 +1,49 @@
+name: Build server + web (Windows)
+
+# Builds the two targets that matter for local self-hosted usage:
+#   - apps/web  (@t3tools/web)  -> the web UI
+#   - apps/server (t3)          -> the server (vp pack -> dist/bin.mjs)
+# runs-on windows-latest; no Blacksmith or private task cache.
+
+on:
+  push:
+    branches: [lean-t3]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build server + web
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # .repos/ is a large vendored checkout we don't need to build.
+          sparse-checkout: |
+            /*
+            !/.repos/
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1
+        with:
+          node-version-file: package.json
+          cache: false
+          run-install: false
+
+      - name: Install
+        run: vp install
+
+      - name: Build web
+        run: vp run --filter @t3tools/web build
+
+      - name: Build server
+        run: vp run --filter t3 build:bundle
