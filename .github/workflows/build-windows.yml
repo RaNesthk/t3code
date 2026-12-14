@@ -1,9 +1,8 @@
 name: Build server + web (Windows)
 
-# Builds the two targets that matter for local self-hosted usage:
-#   - apps/web  (@t3tools/web)  -> the web UI
-#   - apps/server (t3)          -> the server (vp pack -> dist/bin.mjs)
-# runs-on windows-latest; no Blacksmith or private task cache.
+# Builds the complete Windows CLI package: t3.exe + client/ + node_modules/
+# plus an empty resource-monitor/ (telemetry/resource monitor disabled).
+# Local self-hosted use; unsigned; no Blacksmith or private task cache.
 
 on:
   push:
@@ -45,19 +44,37 @@ jobs:
       - name: Build web
         run: vp run --filter @t3tools/web build
 
-      - name: Build server
-        run: vp run --filter t3 build:bundle
+      - name: Stage web client into server dist
+        shell: bash
+        run: |
+          mkdir -p apps/server/dist
+          rm -rf apps/server/dist/client
+          cp -r apps/web/dist apps/server/dist/client
 
-      - name: Upload web UI
+      - name: Build server executable
+        env:
+          T3CODE_TELEMETRY_CHANNEL: dev
+        run: |
+          node apps/server/scripts/cli.ts build-exe --verbose --target win-x64
+
+      - name: Stage resource monitor (disabled)
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/cli-resource-monitor/win32-x64"
+
+      - name: Build CLI archive
+        shell: bash
+        run: |
+          node scripts/build-cli-archive.ts \
+            --platform win \
+            --arch x64 \
+            --version 0.1.16 \
+            --resource-monitor-dir "$RUNNER_TEMP/cli-resource-monitor" \
+            --output-dir release-cli
+
+      - name: Upload package
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: web-dist
-          path: apps/web/dist
-          if-no-files-found: error
-
-      - name: Upload server bundle
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: server-dist
-          path: apps/server/dist
+          name: t3-win32-x64
+          path: release-cli/*.zip
           if-no-files-found: error
