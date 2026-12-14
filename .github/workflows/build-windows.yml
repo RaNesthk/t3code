@@ -2,15 +2,17 @@ name: Build server + web (Windows)
 
 # Builds the complete Windows CLI package: t3.exe + client/ + node_modules/
 # plus an empty resource-monitor/ (telemetry/resource monitor disabled).
+# On a v* tag push it also publishes a GitHub Release with the zip.
 # Local self-hosted use; unsigned; no Blacksmith or private task cache.
 
 on:
   push:
     branches: [lean-t3]
+    tags: [v*]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: build-windows-${{ github.ref }}
@@ -72,9 +74,23 @@ jobs:
             --resource-monitor-dir "$RUNNER_TEMP/cli-resource-monitor" \
             --output-dir release-cli
 
-      - name: Upload package
+      - name: Upload package artifact
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: t3-win32-x64
           path: release-cli/*.zip
           if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: ${{ startsWith(github.ref, 'refs/tags/') }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          notes="Lean Windows build. No cloud, telemetry, or resource monitor."
+          gh release create "${GITHUB_REF_NAME}" \
+            release-cli/*.zip \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "T3 Code Lean ${GITHUB_REF_NAME}" \
+            --notes "$notes"
