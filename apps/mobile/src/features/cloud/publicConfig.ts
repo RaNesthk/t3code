@@ -74,8 +74,8 @@ export function resolveCloudPublicConfig(extra: ExpoExtra = Constants.expoConfig
 }
 
 export function hasCloudPublicConfig(): boolean {
-  const config = resolveCloudPublicConfig();
-  return Boolean(config.clerk.publishableKey && config.clerk.jwtTemplate && config.relay.url);
+  // T3 account/cloud disabled: run in local mode (pair a device via IP + token).
+  return false;
 }
 
 type Configured<T> = {

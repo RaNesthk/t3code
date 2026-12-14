@@ -49,7 +49,6 @@ import {
   formatShortProcessName,
 } from "./DiagnosticsSettings.logic";
 import { ExpandableText } from "./ExpandableText";
-import { ResourceTelemetryDiagnostics } from "./ResourceTelemetryDiagnostics";
 import {
   formatCpuPercent,
   formatCpuTime,
@@ -963,8 +962,6 @@ function DiagnosticsSettingsBody() {
 
   return (
     <SettingsPageContainer width="expanded" className="gap-10">
-      <ResourceTelemetryDiagnostics environmentId={environmentId} />
-
       <SettingsSection
         title={gt`Live Processes`}
         headerAction={
