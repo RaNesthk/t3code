@@ -106,13 +106,7 @@ fn chunk(request_id: &Value, value: Value) -> Message {
     }))
 }
 
-fn exit_success(request_id: &Value) -> Message {
-    frame(&json!({
-      "_tag": "Exit",
-      "requestId": request_id,
-      "exit": { "_tag": "Success", "value": null },
-    }))
-}
+
 
 fn frame(text: &Value) -> Message {
     Message::Text(text.to_string().into())
@@ -143,10 +137,8 @@ pub async fn upgrade(
         );
         bearer.and_then(|token| state.db.session(&token))
     });
-    let session = session.or_else(|| {
-        crate::http::cookie_token(&headers)
-            .and_then(|token| state.db.session(&token))
-    });
+    let session = session
+        .or_else(|| crate::http::cookie_token(&headers).and_then(|token| state.db.session(&token)));
     if session.is_none() {
         return (axum::http::StatusCode::UNAUTHORIZED, "unauthorized").into_response();
     }
@@ -216,7 +208,41 @@ pub async fn upgrade(
                                     }
                                 }
                                 _ => {
-                                    if socket.send(exit_success(&request_id)).await.is_err() {
+                                    // Exit values decode against each method's success schema,
+                                    // so unknown methods get a decodable failure instead of a
+                                    // null that reads as a schema defect; subscribe* streams end
+                                    // quietly so their consumers see an empty list.
+                                    let exit = match method {
+                                        "server.probe" => json!({ "_tag": "Success", "value": json!({}) }),
+                                        "server.getConfig" => {
+                                            json!({ "_tag": "Success", "value": config["config"].clone() })
+                                        }
+                                        "server.refreshProviders" | "server.updateProvider" => {
+                                            json!({ "_tag": "Success", "value": json!({ "providers": [] }) })
+                                        }
+                                        m if m.starts_with("subscribe") => {
+                                            json!({ "_tag": "Success", "value": Value::Null })
+                                        }
+                                        m => json!({
+                                            "_tag": "Failure",
+                                            "cause": {
+                                                "_tag": "EnvironmentInternalError",
+                                                "code": "internal_error",
+                                                "reason": "internal_error",
+                                                "detail": format!("lean service: `{m}` is not implemented yet"),
+                                                "traceId": "lean",
+                                            },
+                                        }),
+                                    };
+                                    if socket
+                                        .send(frame(&json!({
+                                            "_tag": "Exit",
+                                            "requestId": request_id,
+                                            "exit": exit,
+                                        })))
+                                        .await
+                                        .is_err()
+                                    {
                                         return;
                                     }
                                 }
@@ -282,6 +308,10 @@ mod tests {
             assert!(config.contains_key(key), "missing {key}");
         }
         let settings = config["settings"].as_object().expect("settings");
-        assert!(settings.len() > 50, "settings defaults too small: {}", settings.len());
+        assert!(
+            settings.len() > 50,
+            "settings defaults too small: {}",
+            settings.len()
+        );
     }
 }
