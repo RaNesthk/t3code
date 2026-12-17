@@ -9178,8 +9178,6 @@
   "a480b18658a30b68": "Link öffnen",
   "012159ac7b90ba7c": "Pull-Request-Link kann nicht geöffnet werden",
   "de1be67854b45646": "Ungültiges Tastenkürzel.",
-  "d8c1d99f74954d77": "Keine Umgebung ausgewählt.",
-  "68a71b09cb86bb87": "Diese Verbindung kann den Ressourcenmonitor nicht neu starten.",
   "1a7617a039b685ae": ["Terminal „", ["label"], "“ schließen?"],
   "6d38a02add68cecc": "Dadurch wird der laufende Prozess gestoppt und sein Verlauf gelöscht.",
   "856b41668d12d886": [
@@ -13762,7 +13760,17 @@
   "ec4bf0bce12d6b9c": "Wird verknüpft...",
   "3e42814d5a07cf27": "Verknüpfen",
   "2fa87a620c5db1e0": "Pull Request verknüpfen",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " möchte mergen in ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " möchte mergen in ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Maintainer-Zugriff konnte nicht gespeichert werden",
   "0132728080519974": [
     [
@@ -15341,7 +15349,14 @@
   "90084d8fffa782d8": "Von dir verknüpft",
   "d7ed527e069220cf": "Aus diesem Thread erstellt",
   "8f6d43742110dd63": "Vom Agenten verknüpft",
-  "a3d03da7c8b9912e": ["verknüpft", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "verknüpft",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Im Stack gefunden",
   "edd5611a96a67013": "Verworfen",
   "3d6039f3e56f6448": "Warte auf Status des Hosts",
@@ -15370,10 +15385,24 @@
   "5f029a6440de2840": "Verknüpfte Elemente nicht verfügbar",
   "f4c3f09d10b451b3": "Die Umgebung des Threads ist nicht verfügbar.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " verknüpft"], "other": [["count"], " verknüpft"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " verknüpft"],
+        "other": [["count"], " verknüpft"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " offen"], "other": [["count"], " offen"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " offen"],
+        "other": [["count"], " offen"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Beobachtet: Der Agent wird geweckt, wenn Checks fertig sind, jemand kommentiert oder der Branch Konflikte hat",
   "15a560968264b0ed": "Öffnen",
@@ -16070,7 +16099,16 @@
   "e05df18a60c4310e": "Gemeinsame Richtlinie",
   "1a242d5421628927": "Steuert, ob Hintergrundarbeit laufen darf, nachdem ein abonniertes Intervall ausgelöst wurde.",
   "77fdf9a4e5c0285d": "Status der Remote-Branches im Hintergrund aktualisieren.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "Sekunde", "other": "Sekunden" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Sekunde",
+        "other": "Sekunden"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervall für Anbieterzustand",
   "bae66b38e31db722": "Verfügbarkeit, Versionen und Anmeldestatus der Anbieter aktualisieren. Aktualisierungen des Modellkatalogs folgen den Update-Prüfungen der Anbieter.",
   "4105164e21ea3baf": "Energiemonitor des Hosts",
@@ -18513,159 +18551,11 @@
   "23fe7d8dce85d3f8": [["value"], " Std."],
   "2c50aed59a4f08c7": [["value"], " Min."],
   "7fd6e543b3d475d1": [["value"], " Std."],
-  "f0d5a188e60dd51a": "Messung bei Bedarf",
-  "b0e5817c14c6f615": ["Messung alle ", ["ms"], " ms"],
-  "bc3ae76f5d649085": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Messung jede ", ["seconds"], " Sekunde"],
-        "other": ["Messung alle ", ["seconds"], " Sekunden"]
-      }
-    ]
-  ],
-  "cd6365e44b23b972": "Backend-Unterprozess",
-  "34ec2921ef755336": "Electron Main",
-  "400a0f9306c4cf67": "Renderer",
-  "c087e1da0dc9378b": "Electron Utility",
-  "3cbac41eddac50a5": "Monitor",
-  "82d18b1120d49c38": "T3-Prozess",
-  "addc78bb457301d6": "Speicher-Bytes",
-  "dbcb24b060cb8669": "Logische Bytes",
-  "002cdca641ce0cb6": "Alle I/O-Bytes",
-  "890cdce94f210444": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Prozess"],
-        "other": [["count"], " Prozesse"]
-      }
-    ]
-  ],
-  "5fe784fb6801ba4f": "Lesen",
-  "5a79186d58d2f394": "Schreiben",
-  "bfbd9339bbb8bc6f": "Verfügbar, wenn diese Seite in der Desktop-App läuft.",
-  "7c2af1631c00a70c": "Keine gemeldeten Fehler",
-  "84b785a582146047": "Nur Desktop",
-  "d280ae3fc4102c9a": "Zeitraum des Ressourcenverlaufs",
-  "86df38f50d2697fb": ["CPU Ø ", ["percent"], " %"],
-  "ede60430012b40b4": ["CPU-Spitze ", ["percent"], " %"],
-  "01b253117b8dcb05": ["Gelesen ", ["bytes"]],
-  "0c7c6c3323a52183": ["Geschrieben ", ["bytes"]],
-  "535cb487d450fe34": [["signal"], " konnte nicht an Prozess ", ["pid"], " gesendet werden."],
-  "d040286bf20644ef": "Ressourcenmonitor konnte nicht neu gestartet werden",
-  "f94c2d5136c941af": "Der erneute Versuch des Ressourcenmonitors ist fehlgeschlagen.",
   "345fbffb71874948": "Ressourcenmonitor",
-  "de88fdf186ec8b40": "Nativ",
-  "77232d220989c075": "Ressourcentelemetrie aktualisieren",
-  "63465c1f505a3c48": "Messung alle ...",
-  "2239185717223c28": "Aktuelle CPU",
-  "7812c7250b6052ed": [["time"], " beobachtete CPU-Zeit"],
-  "b2e781a16a10fab0": "Residenter Speicher",
-  "ff097ebd905d7fb3": [["bytes"], " kombinierte Prozessspitzen"],
-  "89029e4359b769eb": "Anzahl der Prozesse",
-  "ecdd00d990af612d": [["processStarts"], " gestartet · ", ["processExits"], " beendet"],
-  "f196ae267ebfc28d": "Lesedurchsatz",
-  "bc4bdc80662d1fb0": [["bytes"], " beobachtet"],
-  "62069efb63b86588": "Schreibdurchsatz",
-  "4a51f2e6d1cc8bbd": "CPU-Taktbegrenzung",
-  "27a4bccdad5ba120": ["Thermischer Zustand: ", ["thermalState"]],
-  "6849a0697389b2f1": "Backend + Agenten",
-  "71161303bb545023": "Monitor-Overhead",
   "d6bc87fc6d14aa0f": "Host & Erfassung",
-  "5f25e02b74f0faf2": "Stromquelle",
-  "d2163c2201ff8bd5": "Akku",
-  "422555fc3d8132fd": "Netzteil",
-  "964dfac8128e3c84": "Stromsparmodus",
-  "d5042c871aa6729a": "Aktiviert",
-  "e42fd25c651cf773": "Deaktiviert",
-  "8d60a0a27c146cab": "Leerlauf",
-  "2cca418a60f63106": "Aktiv",
-  "e55b6868eba798d4": "Sitzung",
-  "b0e31fd17b86d6cb": "Pausiert",
-  "9119efe941b9fc8c": "Gesperrt",
-  "70088606cb5fb2ec": "Entsperrt",
-  "96a9ccd6e9470b62": "Temperatur",
-  "ce00692a2d8e4fd6": "Nativer Prozessmonitor",
-  "80912ab954e56b70": "Electron-Hauptprozess",
-  "118c91c9bd1d0bd3": "Erfassungszeit",
-  "94619d8024241268": "Prozessscan",
-  "58eacccf4f9beae1": [["retained"], "/", ["scanned"], " gespeichert"],
-  "b827f227bca31cd9": "Nicht zugänglich",
-  "4e7ae2fa84e3341d": "Sidecar",
-  "7e1a2c0ff8376354": "Neustarts",
   "80d7f39019e4e48e": "Ressourcenzeitachse",
   "06d87201cb53cc1f": "Live-Prozessbaum",
   "306998211e8d0b54": "Instrumentierte Anwendungs-I/O",
-  "f1e633aa8e6549b3": "Warte auf Messwert",
-  "42a45d7d7b15a0df": [
-    "Vor",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    " ",
-    "aktualisiert"
-  ],
-  "1bccddb2dd8150c9": [
-    "Aktualisiert",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "33822b085993c953": "CPU-Durchschnitt",
-  "0e7c0560ff9ac6b8": "I/O-Lesevorgänge",
-  "2fcfa3bcdca57076": "I/O-Schreibvorgänge",
-  "d9da39b1e9b26f71": "Kategorie",
-  "29f12928c6d2982d": "Lesen/s",
-  "65714e6054512281": "Schreiben/s",
-  "07907e17fcc4625b": "Gelesen gesamt",
-  "e0191eb096848be5": "Geschrieben gesamt",
-  "8799017564b99353": "Warte auf den nativen Prozessmonitor.",
-  "1cb10014a915111e": "CPU-Spitze",
-  "33fbdf6330826565": "Speicherspitze",
-  "6cd3e5943e8d66ff": "Lesen",
-  "e8dc787924305b25": "Schreiben",
-  "9eaae4f44b451990": "Messwerte",
-  "965a5499763f144d": "Keine gespeicherten Prozessmesswerte in diesem Zeitraum.",
-  "0922aa905447181f": "Komponente",
-  "98fec1323ce0335d": "Vorgang",
-  "5b70ee26739beb98": "Logisch gelesen",
-  "09f953fdaf9ef91f": "Logisch geschrieben",
-  "cd6fd6913adfa373": "Anzahl",
-  "4d05417a58dd4fc2": "Es wurden noch keine instrumentierten Anwendungs-I/O erfasst.",
-  "ca04162de1fbce83": "Telemetrie-Snapshot aktualisieren",
-  "2b067fba95e3312b": "Systembedarf von T3",
-  "68adbf70a881158a": "Native Live-Zähler für den Server, Anbieter, Terminals, Desktop-Prozesse und den Monitor selbst.",
-  "d8aa38c63052c605": "Monitor erneut versuchen",
-  "1486685f8451aff4": "Host-Zustand",
-  "2b6bbe7a4156f7e9": "Desktop-Host-Signale nicht verbunden",
-  "1be5381706b2bf35": "Energie-, Leerlauf-, Sperr- und thermischer Zustand werden vom Desktop-Host geliefert. Die Prozesstelemetrie bleibt in dieser Browsersitzung voll aktiv.",
-  "b9970e402f49bfc4": "Zustand der Erfassung",
-  "a18608b4e604c90f": "Warte auf den Zustand des Collectors.",
-  "ebd63e7a302c5790": [
-    "Identität: ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": "PID + Startzeit"
-    }
-  ],
-  "e3f32bcf2e8f7f4e": "Logische Bytes nach Vorgang",
-  "1f9cf5bf4b81c465": "Native Zähler zeigen, welcher Prozess liest oder schreibt. Diese Zähler auf Anwendungsebene identifizieren bekannte T3-Vorgänge, sodass sich Prozessspitzen bestimmten Persistenz- und Logging-Pfaden zuordnen lassen.",
   "e3349eb2353ee27c": "Die Genehmigung neuer Geräte ist aus, daher kann sich ein widerrufenes Gerät, das bei deinem T3-Connect-Konto angemeldet ist, von selbst wieder verbinden.",
   "080160002915c666": "Genehmigung für neue Geräte verlangen",
   "73dd0f86f5363431": "Das Gerät muss hier genehmigt werden, bevor es sich erneut verbinden kann.",
@@ -23759,8 +23649,21 @@
   "a0a40e4f3b7652dd": [["label"], ": Einträge"],
   "6bfbb7478e35f0f6": "Wörterbuch",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" über ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " über ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Die Skill-Anweisungen konnten nicht eingefügt werden. Wähle eine vollständige, lesbare lokale Skill-Datei.",
   "215ec8bfe5df602c": "Die Skill-Anweisungen werden noch in diese Nachricht eingefügt.",

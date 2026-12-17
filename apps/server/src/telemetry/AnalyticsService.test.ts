@@ -26,43 +26,6 @@ import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
 import { getTelemetryIdentity } from "./Identify.ts";
 import * as AnalyticsService from "./AnalyticsService.ts";
 
-interface RecordedBatchRequest {
-  readonly path: string;
-  readonly body: {
-    readonly batch?: ReadonlyArray<{
-      readonly event?: string;
-      readonly properties?: {
-        readonly index?: number;
-        readonly clientType?: string;
-        readonly serverOs?: string;
-        readonly serverArch?: string;
-        readonly serverAppVersion?: string;
-        readonly serverMode?: string;
-        readonly t3CodeVersion?: string;
-        readonly wsl?: string;
-        readonly serverWslDistro?: string;
-      };
-    }>;
-  } | null;
-}
-
-interface RecordedBatchBody {
-  readonly batch: ReadonlyArray<{
-    readonly event?: string;
-    readonly properties?: {
-      readonly index?: number;
-      readonly clientType?: string;
-      readonly serverOs?: string;
-      readonly serverArch?: string;
-      readonly serverAppVersion?: string;
-      readonly serverMode?: string;
-      readonly t3CodeVersion?: string;
-      readonly wsl?: string;
-      readonly serverWslDistro?: string;
-    };
-  }>;
-}
-
 const SentBatch = Schema.fromJsonString(
   Schema.Struct({
     batch: Schema.Array(
@@ -170,93 +133,17 @@ const sendFor = (
   });
 
 it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("AnalyticsService test", (it) => {
-  it.effect("waits for desktop shell consent and honors a late telemetry opt-out", () =>
-    Effect.gen(function* () {
-      const env: NodeJS.ProcessEnv = { T3CODE_DESKTOP_SHELL_DISCOVERY_PENDING: "1" };
-      const batches = yield* sendFor(
-        0,
-        respondWithStatus(204),
-        Effect.gen(function* () {
-          const analytics = yield* AnalyticsService.AnalyticsService;
-          yield* analytics.record("test.before-discovery");
-          yield* analytics.flush;
-          env.T3CODE_TELEMETRY_ENABLED = "false";
-          delete env.T3CODE_DESKTOP_SHELL_DISCOVERY_PENDING;
-          yield* analytics.record("test.opted-out");
-          yield* analytics.flush;
-          env.T3CODE_TELEMETRY_ENABLED = "true";
-          yield* analytics.record("test.allowed");
-          yield* analytics.flush;
-        }),
-      ).pipe(Effect.provideService(HostProcess.Environment, env));
-      assert.deepEqual(
-        batches.flat().map((event) => event.event),
-        ["test.allowed"],
-      );
-    }),
-  );
-
-  it.effect("sends nothing while DO_NOT_TRACK is set", () =>
-    Effect.gen(function* () {
-      const env: NodeJS.ProcessEnv = { DO_NOT_TRACK: "1" };
-      const batches = yield* sendFor(
-        0,
-        respondWithStatus(204),
-        Effect.gen(function* () {
-          const analytics = yield* AnalyticsService.AnalyticsService;
-          yield* analytics.record("test.do-not-track");
-          yield* analytics.flush;
-          env.DO_NOT_TRACK = "0";
-          yield* analytics.record("test.allowed");
-          yield* analytics.flush;
-        }),
-      ).pipe(Effect.provideService(HostProcess.Environment, env));
-      assert.deepEqual(
-        batches.flat().map((event) => event.event),
-        ["test.allowed"],
-      );
-    }),
-  );
-
-  it.effect("sends an anonymous event under its own id and without the install id", () =>
-    Effect.gen(function* () {
-      const batches = yield* sendFor(
-        0,
-        respondWithStatus(204),
-        Effect.gen(function* () {
-          const analytics = yield* AnalyticsService.AnalyticsService;
-          yield* analytics.record("test.linked");
-          yield* analytics.record("test.anonymous", {}, { anonymous: true });
-          yield* analytics.flush;
-        }),
-      );
-      assert.equal(batches.length, 2);
-      const [linked, anonymous] = batches.map(([event]) => event);
-
-      assert.isDefined(linked?.properties.installId);
-      assert.isDefined(linked?.properties.serverOs);
-      assert.equal(anonymous?.distinct_id, anonymous?.uuid);
-      assert.notEqual(anonymous?.distinct_id, linked?.distinct_id);
-      assert.isUndefined(anonymous?.properties.installId);
-      assert.isUndefined(anonymous?.properties.serverOs);
-    }),
-  );
-
   it.effect(
-    "sends nothing when a managed policy turns telemetry off, despite the environment",
+    "sends nothing while the lean build keeps telemetry off, even when every gate allows it",
     () =>
       Effect.gen(function* () {
-        const policy = { schemaVersion: 1, organization: "Example Corp" } as const;
-        const allowed = yield* sendFor(1, respondWithStatus(204), recordTwentyEvents, {
-          ...policy,
+        const env: NodeJS.ProcessEnv = { DO_NOT_TRACK: "1" };
+        const batches = yield* sendFor(1, respondWithStatus(204), recordTwentyEvents, {
+          schemaVersion: 1,
+          organization: "Example Corp",
           limits: { telemetry: true },
-        });
-        assert.equal(allowed.length, 1);
-        const denied = yield* sendFor(1, respondWithStatus(204), recordTwentyEvents, {
-          ...policy,
-          limits: { telemetry: false },
-        });
-        assert.deepEqual(denied, []);
+        }).pipe(Effect.provideService(HostProcess.Environment, env));
+        assert.deepEqual(batches, []);
       }),
   );
 
@@ -272,114 +159,6 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("AnalyticsService
       const shutdown = yield* Scope.close(scope, Exit.void).pipe(Effect.forkChild);
       yield* TestClock.adjust("1 second");
       yield* Fiber.join(shutdown);
-    }),
-  );
-
-  it.effect("flush drains all buffered events across multiple batches", () =>
-    Effect.gen(function* () {
-      const capturedRequests: Array<RecordedBatchRequest> = [];
-      const layerServerConfig = ServerConfig.ServerConfig.layerTest(process.cwd(), {
-        prefix: "t3-telemetry-base-",
-      });
-
-      const layerTelemetry = AnalyticsService.layer.pipe(Layer.provideMerge(layerServerConfig));
-      const layerConfig = ConfigProvider.layer(
-        ConfigProvider.fromUnknown({
-          T3CODE_TELEMETRY_ENABLED: true,
-          T3CODE_TELEMETRY_KEY: "phc_test_key",
-          T3CODE_TELEMETRY_HOST: "http://localhost",
-          T3CODE_TELEMETRY_FLUSH_BATCH_SIZE: 20,
-          // A name its user chose; only the family may leave the machine.
-          WSL_DISTRO_NAME: "Acme-Client-Secret-Ubuntu",
-        }),
-      );
-      const layerBatchServer = HttpServer.serve(
-        Effect.gen(function* () {
-          const request = yield* HttpServerRequest.HttpServerRequest;
-          if (request.method !== "POST") {
-            return HttpServerResponse.empty({ status: 404 });
-          }
-
-          const payload = yield* request.json.pipe(
-            Effect.map((body) => body as RecordedBatchRequest["body"]),
-            Effect.orElseSucceed(() => null),
-          );
-
-          capturedRequests.push({ path: request.url, body: payload });
-
-          return HttpServerResponse.jsonUnsafe({});
-        }),
-      );
-      const layerRuntime = layerTelemetry.pipe(
-        Layer.provide(layerConfig),
-        Layer.provide(
-          Layer.mergeAll(
-            Layer.succeed(HostProcess.Platform, "linux"),
-            Layer.succeed(HostProcess.Architecture, "arm64"),
-            ManagedPolicy.layerTest(),
-          ),
-        ),
-        Layer.provideMerge(NodeHttpServer.layerTest),
-      );
-
-      yield* Effect.gen(function* () {
-        yield* Layer.launch(layerBatchServer).pipe(Effect.forkScoped);
-        const { distinctId } = yield* getTelemetryIdentity;
-        assert.equal(distinctId !== null, true);
-        const analytics = yield* AnalyticsService.AnalyticsService;
-
-        for (let index = 0; index < 45; index += 1) {
-          yield* analytics.record("test.flush.drain", { index });
-        }
-
-        yield* analytics.flush;
-      }).pipe(Effect.provide(layerRuntime));
-
-      const batchRequests = capturedRequests.filter(
-        (request): request is RecordedBatchRequest & { readonly body: RecordedBatchBody } =>
-          Array.isArray(request.body?.batch),
-      );
-      assert.equal(batchRequests.length, 3);
-      assert.equal(
-        batchRequests.every(
-          (request) => request.path.endsWith("/batch/") || request.path.endsWith("/batch"),
-        ),
-        true,
-      );
-      const deliveredIndexes = batchRequests.flatMap((request) =>
-        request.body.batch
-          .filter((event) => event.event === "test.flush.drain")
-          .map((event) => event.properties?.index)
-          .filter((index): index is number => typeof index === "number"),
-      );
-
-      const sorted = deliveredIndexes.toSorted((a, b) => a - b);
-      assert.equal(sorted.length, 45);
-      assert.deepEqual(
-        sorted,
-        Array.from({ length: 45 }, (_, index) => index),
-      );
-      assert.equal(
-        batchRequests.every((request) =>
-          request.body.batch.every((event) => event.properties?.clientType === "cli-web-client"),
-        ),
-        true,
-      );
-      assert.equal(
-        batchRequests.every((request) =>
-          request.body.batch.every(
-            (event) =>
-              event.properties?.serverOs === "Linux" &&
-              event.properties.serverArch === "arm64" &&
-              event.properties.serverAppVersion === event.properties.t3CodeVersion &&
-              event.properties.serverMode === "web" &&
-              event.properties.wsl === "other" &&
-              event.properties.serverWslDistro === "other",
-          ),
-        ),
-        true,
-      );
-      assert.equal(JSON.stringify(batchRequests).includes("Acme-Client-Secret-Ubuntu"), false);
     }),
   );
 

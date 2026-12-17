@@ -8261,7 +8261,11 @@
           [
             "term",
             "select",
-            { "cr": "change request", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "change request",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8270,7 +8274,11 @@
           [
             "term",
             "select",
-            { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "change requests",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -8940,8 +8948,6 @@
   "a480b18658a30b68": "Open link",
   "012159ac7b90ba7c": "Unable to open pull request link",
   "de1be67854b45646": "Invalid keybinding.",
-  "d8c1d99f74954d77": "No environment is selected.",
-  "68a71b09cb86bb87": "This connection cannot restart the resource monitor.",
   "1a7617a039b685ae": ["Close terminal \"", ["label"], "\"?"],
   "6d38a02add68cecc": "This stops the running process and clears its history.",
   "856b41668d12d886": [
@@ -13402,7 +13408,17 @@
   "ec4bf0bce12d6b9c": "Linking...",
   "3e42814d5a07cf27": "Link",
   "2fa87a620c5db1e0": "Link pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " wants to merge into ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " wants to merge into ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Could not save maintainer access",
   "0132728080519974": [
     "Failed to copy ",
@@ -15082,7 +15098,14 @@
   "90084d8fffa782d8": "Linked by you",
   "d7ed527e069220cf": "Created from this thread",
   "8f6d43742110dd63": "Linked by the agent",
-  "a3d03da7c8b9912e": ["linked", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "linked",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Found in the stack",
   "edd5611a96a67013": "Dismissed",
   "3d6039f3e56f6448": "Waiting for host state",
@@ -15114,10 +15137,24 @@
   "5f029a6440de2840": "Linked items unavailable",
   "f4c3f09d10b451b3": "The thread's environment is not available.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " linked"], "other": [["count"], " linked"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " linked"],
+        "other": [["count"], " linked"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " open"], "other": [["count"], " open"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " open"],
+        "other": [["count"], " open"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Watching: the agent wakes when checks finish, someone comments, or the branch conflicts",
   "15a560968264b0ed": "Open",
@@ -15805,7 +15842,16 @@
   "e05df18a60c4310e": "Shared policy",
   "1a242d5421628927": "Controls whether background work may run after a subscribed interval fires.",
   "77fdf9a4e5c0285d": "Refresh remote branch status in the background.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "second", "other": "seconds" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "second",
+        "other": "seconds"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Provider health interval",
   "bae66b38e31db722": "Refresh provider availability, versions, and auth state. Model catalog updates follow Provider update checks.",
   "4105164e21ea3baf": "Host power monitor",
@@ -18208,177 +18254,11 @@
   "23fe7d8dce85d3f8": [["value"], "h"],
   "2c50aed59a4f08c7": [["value"], "m"],
   "7fd6e543b3d475d1": [["value"], "h"],
-  "f0d5a188e60dd51a": "Sampling on demand",
-  "b0e5817c14c6f615": ["Sampling every ", ["ms"], " ms"],
-  "bc3ae76f5d649085": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Sampling every ", ["seconds"], " second"],
-        "other": ["Sampling every ", ["seconds"], " seconds"]
-      }
-    ]
-  ],
-  "cd6365e44b23b972": "Backend child",
-  "34ec2921ef755336": "Electron main",
-  "400a0f9306c4cf67": "Renderer",
-  "c087e1da0dc9378b": "Electron utility",
-  "3cbac41eddac50a5": "Monitor",
-  "82d18b1120d49c38": "T3 process",
-  "addc78bb457301d6": "Storage bytes",
-  "dbcb24b060cb8669": "Logical bytes",
-  "002cdca641ce0cb6": "All I/O bytes",
-  "890cdce94f210444": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " process"],
-        "other": [["count"], " processes"]
-      }
-    ]
-  ],
-  "5fe784fb6801ba4f": "Read",
-  "5a79186d58d2f394": "Write",
-  "bfbd9339bbb8bc6f": "Available when this page runs inside the desktop app.",
-  "7c2af1631c00a70c": "No reported errors",
-  "84b785a582146047": "Desktop only",
-  "d280ae3fc4102c9a": "Resource history period",
-  "86df38f50d2697fb": ["CPU avg ", ["percent"], "%"],
-  "ede60430012b40b4": ["CPU peak ", ["percent"], "%"],
-  "01b253117b8dcb05": ["Read ", ["bytes"]],
-  "0c7c6c3323a52183": ["Write ", ["bytes"]],
-  "535cb487d450fe34": ["Failed to send ", ["signal"], " to process ", ["pid"], "."],
-  "d040286bf20644ef": "Could not restart resource monitor",
-  "f94c2d5136c941af": "The resource monitor retry failed.",
   "345fbffb71874948": "Resource monitor",
-  "de88fdf186ec8b40": "Native",
-  "77232d220989c075": "Refresh resource telemetry",
-  "63465c1f505a3c48": "Sampling every ...",
-  "2239185717223c28": "Current CPU",
-  "7812c7250b6052ed": [["time"], " observed CPU time"],
-  "b2e781a16a10fab0": "Resident memory",
-  "ff097ebd905d7fb3": [["bytes"], " combined process peaks"],
-  "89029e4359b769eb": "Process count",
-  "ecdd00d990af612d": [
-    [
-      "processStarts",
-      "plural",
-      {
-        "one": [["processStarts"], " start"],
-        "other": [["processStarts"], " starts"]
-      }
-    ],
-    " · ",
-    [
-      "processExits",
-      "plural",
-      {
-        "one": [["processExits"], " exit"],
-        "other": [["processExits"], " exits"]
-      }
-    ]
-  ],
-  "f196ae267ebfc28d": "Read throughput",
-  "bc4bdc80662d1fb0": [["bytes"], " observed"],
-  "62069efb63b86588": "Write throughput",
-  "4a51f2e6d1cc8bbd": "CPU speed limit",
-  "27a4bccdad5ba120": [["thermalState"], " thermal state"],
-  "6849a0697389b2f1": "Backend + agents",
-  "71161303bb545023": "Monitor overhead",
   "d6bc87fc6d14aa0f": "Host & collection",
-  "5f25e02b74f0faf2": "Power source",
-  "d2163c2201ff8bd5": "Battery",
-  "422555fc3d8132fd": "External power",
-  "964dfac8128e3c84": "Low power mode",
-  "d5042c871aa6729a": "Enabled",
-  "e42fd25c651cf773": "Disabled",
-  "8d60a0a27c146cab": "Idle",
-  "2cca418a60f63106": "Active",
-  "e55b6868eba798d4": "Session",
-  "b0e31fd17b86d6cb": "Suspended",
-  "9119efe941b9fc8c": "Locked",
-  "70088606cb5fb2ec": "Unlocked",
-  "96a9ccd6e9470b62": "Thermal",
-  "ce00692a2d8e4fd6": "Native process monitor",
-  "80912ab954e56b70": "Electron main process",
-  "118c91c9bd1d0bd3": "Collection time",
-  "94619d8024241268": "Process scan",
-  "58eacccf4f9beae1": [["retained"], "/", ["scanned"], " retained"],
-  "b827f227bca31cd9": "Inaccessible",
-  "4e7ae2fa84e3341d": "Sidecar",
-  "7e1a2c0ff8376354": "Restarts",
   "80d7f39019e4e48e": "Resource timeline",
   "06d87201cb53cc1f": "Live process tree",
   "306998211e8d0b54": "Instrumented application I/O",
-  "f1e633aa8e6549b3": "Waiting for sample",
-  "42a45d7d7b15a0df": [
-    "Updated",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    " ",
-    "ago"
-  ],
-  "1bccddb2dd8150c9": [
-    "Updated",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "33822b085993c953": "CPU average",
-  "0e7c0560ff9ac6b8": "I/O reads",
-  "2fcfa3bcdca57076": "I/O writes",
-  "d9da39b1e9b26f71": "Category",
-  "29f12928c6d2982d": "Read/s",
-  "65714e6054512281": "Write/s",
-  "07907e17fcc4625b": "Read Total",
-  "e0191eb096848be5": "Write Total",
-  "8799017564b99353": "Waiting for the native process monitor.",
-  "1cb10014a915111e": "Peak CPU",
-  "33fbdf6330826565": "Peak Mem",
-  "6cd3e5943e8d66ff": "Read",
-  "e8dc787924305b25": "Write",
-  "9eaae4f44b451990": "Samples",
-  "965a5499763f144d": "No retained process samples in this window.",
-  "0922aa905447181f": "Component",
-  "98fec1323ce0335d": "Operation",
-  "5b70ee26739beb98": "Logical Read",
-  "09f953fdaf9ef91f": "Logical Write",
-  "cd6fd6913adfa373": "Count",
-  "4d05417a58dd4fc2": "No instrumented application I/O has been recorded yet.",
-  "ca04162de1fbce83": "Refresh telemetry snapshot",
-  "2b067fba95e3312b": "T3 system footprint",
-  "68adbf70a881158a": "Live native counters for the server, providers, terminals, desktop processes, and the monitor itself.",
-  "d8aa38c63052c605": "Retry monitor",
-  "1486685f8451aff4": "Host state",
-  "2b6bbe7a4156f7e9": "Desktop host signals not connected",
-  "1be5381706b2bf35": "Power, idle, lock, and thermal state are supplied by the desktop host. Process telemetry remains fully active in this browser session.",
-  "b9970e402f49bfc4": "Collection health",
-  "a18608b4e604c90f": "Waiting for collector health.",
-  "ebd63e7a302c5790": [
-    "Identity: ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": "PID + start time"
-    }
-  ],
-  "e3f32bcf2e8f7f4e": "Logical bytes by operation",
-  "1f9cf5bf4b81c465": "Native counters identify which process is reading or writing. These application-level counters identify known T3 operations so process spikes can be correlated with specific persistence and logging paths.",
   "e3349eb2353ee27c": "Approval for new devices is off, so a revoked device signed in to your T3 Connect account can connect again on its own.",
   "080160002915c666": "Require approval for new devices",
   "73dd0f86f5363431": "The device has to be approved here before it can connect again.",
@@ -23384,8 +23264,23 @@
   "a0a40e4f3b7652dd": [["label"], " entries"],
   "6bfbb7478e35f0f6": "dictionary",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" ", "via", " ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " ",
+        "via",
+        " ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Couldn't insert skill instructions. Choose a complete, readable local skill file.",
   "215ec8bfe5df602c": "Still inserting skill instructions into this message.",

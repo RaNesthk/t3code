@@ -8432,7 +8432,11 @@
           [
             "term",
             "select",
-            { "cr": "solicitação de alteração", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "solicitação de alteração",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8441,7 +8445,11 @@
           [
             "term",
             "select",
-            { "cr": "solicitações de alteração", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "solicitações de alteração",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -9123,8 +9131,6 @@
   "a480b18658a30b68": "Abrir link",
   "012159ac7b90ba7c": "Não foi possível abrir o link do pull request",
   "de1be67854b45646": "Atalho de teclado inválido.",
-  "d8c1d99f74954d77": "Nenhum ambiente selecionado.",
-  "68a71b09cb86bb87": "Esta conexão não pode reiniciar o monitor de recursos.",
   "1a7617a039b685ae": ["Fechar o terminal \"", ["label"], "\"?"],
   "6d38a02add68cecc": "Isso encerra o processo em execução e apaga o histórico dele.",
   "856b41668d12d886": [
@@ -13651,7 +13657,17 @@
   "ec4bf0bce12d6b9c": "Vinculando...",
   "3e42814d5a07cf27": "Vincular",
   "2fa87a620c5db1e0": "Vincular pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " quer mesclar em ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " quer mesclar em ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Não foi possível salvar o acesso dos mantenedores",
   "0132728080519974": [
     "Falha ao copiar o link ",
@@ -15310,7 +15326,14 @@
   "90084d8fffa782d8": "Vinculado por você",
   "d7ed527e069220cf": "Criado a partir desta thread",
   "8f6d43742110dd63": "Vinculado pelo agente",
-  "a3d03da7c8b9912e": ["vinculado", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "vinculado",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Encontrado na pilha",
   "edd5611a96a67013": "Dispensado",
   "3d6039f3e56f6448": "Aguardando o estado do host",
@@ -15343,10 +15366,24 @@
   "5f029a6440de2840": "Itens vinculados indisponíveis",
   "f4c3f09d10b451b3": "O ambiente da thread não está disponível.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " vinculado"], "other": [["count"], " vinculados"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " vinculado"],
+        "other": [["count"], " vinculados"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " aberto"], "other": [["count"], " abertos"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " aberto"],
+        "other": [["count"], " abertos"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Acompanhando: o agente é ativado quando as verificações terminam, alguém comenta ou o branch entra em conflito",
   "15a560968264b0ed": "Abrir",
@@ -16036,7 +16073,16 @@
   "e05df18a60c4310e": "Política compartilhada",
   "1a242d5421628927": "Controla se o trabalho em segundo plano pode rodar depois que um intervalo inscrito dispara.",
   "77fdf9a4e5c0285d": "Atualiza o status dos branches remotos em segundo plano.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "segundo", "other": "segundos" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "segundo",
+        "other": "segundos"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervalo de saúde dos provedores",
   "bae66b38e31db722": "Atualiza a disponibilidade, as versões e o estado de autenticação dos provedores. As atualizações do catálogo de modelos seguem as verificações de atualização dos provedores.",
   "4105164e21ea3baf": "Monitor de energia do host",
@@ -18460,175 +18506,11 @@
   "23fe7d8dce85d3f8": [["value"], "h"],
   "2c50aed59a4f08c7": [["value"], " min"],
   "7fd6e543b3d475d1": [["value"], " h"],
-  "f0d5a188e60dd51a": "Amostragem sob demanda",
-  "b0e5817c14c6f615": ["Amostragem a cada ", ["ms"], " ms"],
-  "bc3ae76f5d649085": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Amostragem a cada ", ["seconds"], " segundo"],
-        "other": ["Amostragem a cada ", ["seconds"], " segundos"]
-      }
-    ]
-  ],
-  "cd6365e44b23b972": "Filho do backend",
-  "34ec2921ef755336": "Electron principal",
-  "400a0f9306c4cf67": "Renderer",
-  "c087e1da0dc9378b": "Utilitário do Electron",
-  "3cbac41eddac50a5": "Monitor",
-  "82d18b1120d49c38": "Processo do T3",
-  "addc78bb457301d6": "Bytes de armazenamento",
-  "dbcb24b060cb8669": "Bytes lógicos",
-  "002cdca641ce0cb6": "Todos os bytes de E/S",
-  "890cdce94f210444": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " processo"],
-        "other": [["count"], " processos"]
-      }
-    ]
-  ],
-  "5fe784fb6801ba4f": "Leitura",
-  "5a79186d58d2f394": "Gravação",
-  "bfbd9339bbb8bc6f": "Disponível quando esta página roda dentro do app desktop.",
-  "7c2af1631c00a70c": "Nenhum erro relatado",
-  "84b785a582146047": "Só desktop",
-  "d280ae3fc4102c9a": "Período do histórico de recursos",
-  "86df38f50d2697fb": ["CPU média ", ["percent"], "%"],
-  "ede60430012b40b4": ["Pico de CPU ", ["percent"], "%"],
-  "01b253117b8dcb05": ["Leitura ", ["bytes"]],
-  "0c7c6c3323a52183": ["Gravação ", ["bytes"]],
-  "535cb487d450fe34": ["Falha ao enviar ", ["signal"], " ao processo ", ["pid"], "."],
-  "d040286bf20644ef": "Não foi possível reiniciar o monitor de recursos",
-  "f94c2d5136c941af": "A nova tentativa do monitor de recursos falhou.",
   "345fbffb71874948": "Monitor de recursos",
-  "de88fdf186ec8b40": "Nativo",
-  "77232d220989c075": "Atualizar telemetria de recursos",
-  "63465c1f505a3c48": "Amostragem a cada ...",
-  "2239185717223c28": "CPU atual",
-  "7812c7250b6052ed": [["time"], " de tempo de CPU observado"],
-  "b2e781a16a10fab0": "Memória residente",
-  "ff097ebd905d7fb3": [["bytes"], " de picos combinados dos processos"],
-  "89029e4359b769eb": "Número de processos",
-  "ecdd00d990af612d": [
-    [
-      "processStarts",
-      "plural",
-      {
-        "one": [["processStarts"], " início"],
-        "other": [["processStarts"], " inícios"]
-      }
-    ],
-    " · ",
-    [
-      "processExits",
-      "plural",
-      {
-        "one": [["processExits"], " saída"],
-        "other": [["processExits"], " saídas"]
-      }
-    ]
-  ],
-  "f196ae267ebfc28d": "Taxa de leitura",
-  "bc4bdc80662d1fb0": [["bytes"], " observados"],
-  "62069efb63b86588": "Taxa de gravação",
-  "4a51f2e6d1cc8bbd": "Limite de velocidade da CPU",
-  "27a4bccdad5ba120": ["Estado térmico ", ["thermalState"]],
-  "6849a0697389b2f1": "Backend + agentes",
-  "71161303bb545023": "Sobrecarga do monitor",
   "d6bc87fc6d14aa0f": "Host e coleta",
-  "5f25e02b74f0faf2": "Fonte de energia",
-  "d2163c2201ff8bd5": "Bateria",
-  "422555fc3d8132fd": "Energia externa",
-  "964dfac8128e3c84": "Modo de pouca energia",
-  "d5042c871aa6729a": "Ativado",
-  "e42fd25c651cf773": "Desativado",
-  "8d60a0a27c146cab": "Ocioso",
-  "2cca418a60f63106": "Ativo",
-  "e55b6868eba798d4": "Sessão",
-  "b0e31fd17b86d6cb": "Suspenso",
-  "9119efe941b9fc8c": "Bloqueado",
-  "70088606cb5fb2ec": "Desbloqueado",
-  "96a9ccd6e9470b62": "Térmico",
-  "ce00692a2d8e4fd6": "Monitor de processos nativo",
-  "80912ab954e56b70": "Processo principal do Electron",
-  "118c91c9bd1d0bd3": "Tempo de coleta",
-  "94619d8024241268": "Varredura de processos",
-  "58eacccf4f9beae1": [["retained"], "/", ["scanned"], " mantidos"],
-  "b827f227bca31cd9": "Inacessível",
-  "4e7ae2fa84e3341d": "Sidecar",
-  "7e1a2c0ff8376354": "Reinícios",
   "80d7f39019e4e48e": "Linha do tempo de recursos",
   "06d87201cb53cc1f": "Árvore de processos ativos",
   "306998211e8d0b54": "E/S instrumentada do aplicativo",
-  "f1e633aa8e6549b3": "Aguardando amostra",
-  "42a45d7d7b15a0df": [
-    "Atualizado há",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "1bccddb2dd8150c9": [
-    "Atualizado",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "33822b085993c953": "CPU média",
-  "0e7c0560ff9ac6b8": "Leituras de E/S",
-  "2fcfa3bcdca57076": "Gravações de E/S",
-  "d9da39b1e9b26f71": "Categoria",
-  "29f12928c6d2982d": "Leitura/s",
-  "65714e6054512281": "Gravação/s",
-  "07907e17fcc4625b": "Leitura total",
-  "e0191eb096848be5": "Gravação total",
-  "8799017564b99353": "Aguardando o monitor de processos nativo.",
-  "1cb10014a915111e": "Pico de CPU",
-  "33fbdf6330826565": "Pico de mem.",
-  "6cd3e5943e8d66ff": "Leitura",
-  "e8dc787924305b25": "Gravação",
-  "9eaae4f44b451990": "Amostras",
-  "965a5499763f144d": "Nenhuma amostra de processo mantida nesta janela.",
-  "0922aa905447181f": "Componente",
-  "98fec1323ce0335d": "Operação",
-  "5b70ee26739beb98": "Leitura lógica",
-  "09f953fdaf9ef91f": "Gravação lógica",
-  "cd6fd6913adfa373": "Contagem",
-  "4d05417a58dd4fc2": "Nenhuma E/S instrumentada do aplicativo foi registrada ainda.",
-  "ca04162de1fbce83": "Atualizar snapshot de telemetria",
-  "2b067fba95e3312b": "Consumo do sistema T3",
-  "68adbf70a881158a": "Contadores nativos ao vivo do servidor, provedores, terminais, processos do desktop e do próprio monitor.",
-  "d8aa38c63052c605": "Tentar o monitor novamente",
-  "1486685f8451aff4": "Estado do host",
-  "2b6bbe7a4156f7e9": "Sinais do host desktop não conectados",
-  "1be5381706b2bf35": "Os estados de energia, ociosidade, bloqueio e térmico são fornecidos pelo host desktop. A telemetria de processos continua totalmente ativa nesta sessão do navegador.",
-  "b9970e402f49bfc4": "Saúde da coleta",
-  "a18608b4e604c90f": "Aguardando a saúde do coletor.",
-  "ebd63e7a302c5790": [
-    "Identidade: ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": "PID + hora de início"
-    }
-  ],
-  "e3f32bcf2e8f7f4e": "Bytes lógicos por operação",
-  "1f9cf5bf4b81c465": "Os contadores nativos identificam qual processo está lendo ou gravando. Estes contadores no nível do aplicativo identificam operações conhecidas do T3 para que picos de processos possam ser correlacionados com caminhos específicos de persistência e log.",
   "e3349eb2353ee27c": "A aprovação de novos dispositivos está desativada, então um dispositivo revogado conectado à sua conta T3 Connect pode se conectar novamente sozinho.",
   "080160002915c666": "Exigir aprovação para novos dispositivos",
   "73dd0f86f5363431": "O dispositivo precisa ser aprovado aqui antes de poder se conectar novamente.",
@@ -23697,8 +23579,21 @@
   "a0a40e4f3b7652dd": ["Entradas do ", ["label"]],
   "6bfbb7478e35f0f6": "dicionário",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" via ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " via ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Não foi possível inserir as instruções da habilidade. Escolha um arquivo de habilidade local completo e legível.",
   "215ec8bfe5df602c": "Ainda inserindo as instruções da habilidade nesta mensagem.",

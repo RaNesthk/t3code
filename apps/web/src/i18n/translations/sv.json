@@ -8338,7 +8338,11 @@
           [
             "term",
             "select",
-            { "cr": "ändringsbegäran", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "ändringsbegäran",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8347,7 +8351,11 @@
           [
             "term",
             "select",
-            { "cr": "ändringsbegäranden", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "ändringsbegäranden",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -9039,8 +9047,6 @@
   "a480b18658a30b68": "Öppna länk",
   "012159ac7b90ba7c": "Det gick inte att öppna länken till pull requesten",
   "de1be67854b45646": "Ogiltigt kortkommando.",
-  "d8c1d99f74954d77": "Ingen miljö är vald.",
-  "68a71b09cb86bb87": "Den här anslutningen kan inte starta om resursövervakaren.",
   "1a7617a039b685ae": ["Stäng terminalen ”", ["label"], "”?"],
   "6d38a02add68cecc": "Det här stoppar den körande processen och rensar dess historik.",
   "856b41668d12d886": [
@@ -13549,7 +13555,17 @@
   "ec4bf0bce12d6b9c": "Länkar...",
   "3e42814d5a07cf27": "Länka",
   "2fa87a620c5db1e0": "Länka pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " vill merga in i ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " vill merga in i ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Kunde inte spara underhållaråtkomst",
   "0132728080519974": [
     "Kunde inte kopiera länken till ",
@@ -15207,7 +15223,14 @@
   "90084d8fffa782d8": "Länkad av dig",
   "d7ed527e069220cf": "Skapad från den här tråden",
   "8f6d43742110dd63": "Länkad av agenten",
-  "a3d03da7c8b9912e": ["länkad", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "länkad",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Hittad i stacken",
   "edd5611a96a67013": "Avfärdad",
   "3d6039f3e56f6448": "Väntar på värdens status",
@@ -15239,10 +15262,24 @@
   "5f029a6440de2840": "Länkade objekt är inte tillgängliga",
   "f4c3f09d10b451b3": "Trådens miljö är inte tillgänglig.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " länkad"], "other": [["count"], " länkade"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " länkad"],
+        "other": [["count"], " länkade"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " öppen"], "other": [["count"], " öppna"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " öppen"],
+        "other": [["count"], " öppna"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Bevakar: agenten vaknar när kontrollerna är klara, någon kommenterar eller grenen får konflikter",
   "15a560968264b0ed": "Öppna",
@@ -15921,7 +15958,16 @@
   "e05df18a60c4310e": "Delad policy",
   "1a242d5421628927": "Styr om bakgrundsarbete får köras efter att ett prenumererat intervall har utlösts.",
   "77fdf9a4e5c0285d": "Uppdatera status för fjärrgrenar i bakgrunden.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "sekund", "other": "sekunder" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "sekund",
+        "other": "sekunder"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervall för leverantörshälsa",
   "bae66b38e31db722": "Uppdatera leverantörernas tillgänglighet, versioner och autentiseringsstatus. Uppdateringar av modellkatalogen följer leverantörens uppdateringskontroller.",
   "4105164e21ea3baf": "Strömövervakning av värd",
@@ -18325,171 +18371,11 @@
   "23fe7d8dce85d3f8": [["value"], " h"],
   "2c50aed59a4f08c7": [["value"], " min"],
   "7fd6e543b3d475d1": [["value"], " tim"],
-  "f0d5a188e60dd51a": "Samplar vid behov",
-  "b0e5817c14c6f615": ["Samplar var ", ["ms"], " ms"],
-  "bc3ae76f5d649085": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Samplar var ", ["seconds"], " sekund"],
-        "other": ["Samplar var ", ["seconds"], ":e sekund"]
-      }
-    ]
-  ],
-  "cd6365e44b23b972": "Underprocess i backend",
-  "34ec2921ef755336": "Electrons huvudprocess",
-  "400a0f9306c4cf67": "Renderare",
-  "c087e1da0dc9378b": "Electrons hjälpprocess",
-  "3cbac41eddac50a5": "Övervakare",
-  "82d18b1120d49c38": "T3-process",
-  "addc78bb457301d6": "Lagringsbyte",
-  "dbcb24b060cb8669": "Logiska byte",
-  "002cdca641ce0cb6": "Alla I/O-byte",
-  "890cdce94f210444": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " process"],
-        "other": [["count"], " processer"]
-      }
-    ]
-  ],
-  "5fe784fb6801ba4f": "Läsning",
-  "5a79186d58d2f394": "Skrivning",
-  "bfbd9339bbb8bc6f": "Tillgängligt när sidan körs i skrivbordsappen.",
-  "7c2af1631c00a70c": "Inga rapporterade fel",
-  "84b785a582146047": "Endast skrivbord",
-  "d280ae3fc4102c9a": "Period för resurshistorik",
-  "86df38f50d2697fb": ["CPU snitt ", ["percent"], " %"],
-  "ede60430012b40b4": ["CPU topp ", ["percent"], " %"],
-  "01b253117b8dcb05": ["Läsning ", ["bytes"]],
-  "0c7c6c3323a52183": ["Skrivning ", ["bytes"]],
-  "535cb487d450fe34": ["Kunde inte skicka ", ["signal"], " till process ", ["pid"], "."],
-  "d040286bf20644ef": "Kunde inte starta om resursövervakaren",
-  "f94c2d5136c941af": "Nytt försök med resursövervakaren misslyckades.",
   "345fbffb71874948": "Resursövervakare",
-  "de88fdf186ec8b40": "Inbyggd",
-  "77232d220989c075": "Uppdatera resurstelemetri",
-  "63465c1f505a3c48": "Samplar var ...",
-  "2239185717223c28": "Aktuell CPU",
-  "7812c7250b6052ed": [["time"], " observerad CPU-tid"],
-  "b2e781a16a10fab0": "Residentminne",
-  "ff097ebd905d7fb3": [["bytes"], " sammanlagda processtoppar"],
-  "89029e4359b769eb": "Antal processer",
-  "ecdd00d990af612d": [
-    [
-      "processStarts",
-      "plural",
-      {
-        "one": [["processStarts"], " start"],
-        "other": [["processStarts"], " starter"]
-      }
-    ],
-    " · ",
-    ["processExits"],
-    " avslut"
-  ],
-  "f196ae267ebfc28d": "Läsgenomströmning",
-  "bc4bdc80662d1fb0": [["bytes"], " observerade"],
-  "62069efb63b86588": "Skrivgenomströmning",
-  "4a51f2e6d1cc8bbd": "CPU-hastighetsgräns",
-  "27a4bccdad5ba120": ["Termiskt tillstånd: ", ["thermalState"]],
-  "6849a0697389b2f1": "Backend + agenter",
-  "71161303bb545023": "Övervakarens overhead",
   "d6bc87fc6d14aa0f": "Värd och insamling",
-  "5f25e02b74f0faf2": "Strömkälla",
-  "d2163c2201ff8bd5": "Batteri",
-  "422555fc3d8132fd": "Extern ström",
-  "964dfac8128e3c84": "Strömsparläge",
-  "d5042c871aa6729a": "Aktiverad",
-  "e42fd25c651cf773": "Inaktiverad",
-  "8d60a0a27c146cab": "Inaktiv",
-  "2cca418a60f63106": "Aktiv",
-  "e55b6868eba798d4": "Session",
-  "b0e31fd17b86d6cb": "Vilande",
-  "9119efe941b9fc8c": "Låst",
-  "70088606cb5fb2ec": "Upplåst",
-  "96a9ccd6e9470b62": "Termiskt",
-  "ce00692a2d8e4fd6": "Inbyggd processövervakare",
-  "80912ab954e56b70": "Electrons huvudprocess",
-  "118c91c9bd1d0bd3": "Insamlingstid",
-  "94619d8024241268": "Processgenomsökning",
-  "58eacccf4f9beae1": [["retained"], "/", ["scanned"], " sparade"],
-  "b827f227bca31cd9": "Ej åtkomlig",
-  "4e7ae2fa84e3341d": "Sidecar",
-  "7e1a2c0ff8376354": "Omstarter",
   "80d7f39019e4e48e": "Resurstidslinje",
   "06d87201cb53cc1f": "Aktivt processträd",
   "306998211e8d0b54": "Instrumenterad I/O i applikationen",
-  "f1e633aa8e6549b3": "Väntar på sampel",
-  "42a45d7d7b15a0df": [
-    "Uppdaterades för",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    " ",
-    "sedan"
-  ],
-  "1bccddb2dd8150c9": [
-    "Uppdaterades",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "33822b085993c953": "CPU-genomsnitt",
-  "0e7c0560ff9ac6b8": "I/O-läsningar",
-  "2fcfa3bcdca57076": "I/O-skrivningar",
-  "d9da39b1e9b26f71": "Kategori",
-  "29f12928c6d2982d": "Läsning/s",
-  "65714e6054512281": "Skrivning/s",
-  "07907e17fcc4625b": "Läsning totalt",
-  "e0191eb096848be5": "Skrivning totalt",
-  "8799017564b99353": "Väntar på den inbyggda processövervakaren.",
-  "1cb10014a915111e": "Högsta CPU",
-  "33fbdf6330826565": "Högsta minne",
-  "6cd3e5943e8d66ff": "Läsning",
-  "e8dc787924305b25": "Skrivning",
-  "9eaae4f44b451990": "Sampel",
-  "965a5499763f144d": "Inga sparade processampel i det här fönstret.",
-  "0922aa905447181f": "Komponent",
-  "98fec1323ce0335d": "Åtgärd",
-  "5b70ee26739beb98": "Logisk läsning",
-  "09f953fdaf9ef91f": "Logisk skrivning",
-  "cd6fd6913adfa373": "Antal",
-  "4d05417a58dd4fc2": "Ingen instrumenterad I/O i applikationen har registrerats än.",
-  "ca04162de1fbce83": "Uppdatera telemetriögonblicksbild",
-  "2b067fba95e3312b": "T3:s systemavtryck",
-  "68adbf70a881158a": "Aktiva inbyggda räknare för servern, leverantörer, terminaler, skrivbordsprocesser och själva övervakaren.",
-  "d8aa38c63052c605": "Försök starta övervakaren igen",
-  "1486685f8451aff4": "Värdens tillstånd",
-  "2b6bbe7a4156f7e9": "Signaler från skrivbordsvärden är inte anslutna",
-  "1be5381706b2bf35": "Ström, inaktivitet, lås och termiskt tillstånd tillhandahålls av skrivbordsvärden. Processtelemetrin är fortfarande helt aktiv i den här webbläsarsessionen.",
-  "b9970e402f49bfc4": "Insamlingens hälsa",
-  "a18608b4e604c90f": "Väntar på insamlarens hälsa.",
-  "ebd63e7a302c5790": [
-    "Identitet: ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": "PID + starttid"
-    }
-  ],
-  "e3f32bcf2e8f7f4e": "Logiska byte per åtgärd",
-  "1f9cf5bf4b81c465": "Inbyggda räknare visar vilken process som läser eller skriver. De här räknarna på applikationsnivå identifierar kända T3-åtgärder så att processtoppar kan kopplas till specifika lagrings- och loggningsvägar.",
   "e3349eb2353ee27c": "Godkännande för nya enheter är avstängt, så en återkallad enhet som är inloggad på ditt T3 Connect-konto kan ansluta igen på egen hand.",
   "080160002915c666": "Kräv godkännande för nya enheter",
   "73dd0f86f5363431": "Enheten måste godkännas här innan den kan ansluta igen.",
@@ -23525,8 +23411,21 @@
   "a0a40e4f3b7652dd": ["Poster i ", ["label"]],
   "6bfbb7478e35f0f6": "ordlistan",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" via ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " via ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Det gick inte att infoga färdighetens instruktioner. Välj en fullständig, läsbar lokal färdighetsfil.",
   "215ec8bfe5df602c": "Infogar fortfarande färdighetens instruktioner i det här meddelandet.",

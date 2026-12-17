@@ -9298,7 +9298,11 @@
           [
             "term",
             "select",
-            { "cr": "change requesty", "mr": "merge requesty", "other": "pull requesty" }
+            {
+              "cr": "change requesty",
+              "mr": "merge requesty",
+              "other": "pull requesty"
+            }
           ]
         ],
         "many": [
@@ -9307,7 +9311,11 @@
           [
             "term",
             "select",
-            { "cr": "change requestów", "mr": "merge requestów", "other": "pull requestów" }
+            {
+              "cr": "change requestów",
+              "mr": "merge requestów",
+              "other": "pull requestów"
+            }
           ]
         ],
         "one": [
@@ -9316,7 +9324,11 @@
           [
             "term",
             "select",
-            { "cr": "change request", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "change request",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -9325,7 +9337,11 @@
           [
             "term",
             "select",
-            { "cr": "change requesta", "mr": "merge requesta", "other": "pull requesta" }
+            {
+              "cr": "change requesta",
+              "mr": "merge requesta",
+              "other": "pull requesta"
+            }
           ]
         ]
       }
@@ -10055,8 +10071,6 @@
   "a480b18658a30b68": "Otwórz link",
   "012159ac7b90ba7c": "Nie można otworzyć linku pull requesta",
   "de1be67854b45646": "Nieprawidłowy skrót klawiszowy.",
-  "d8c1d99f74954d77": "Nie wybrano środowiska.",
-  "68a71b09cb86bb87": "To połączenie nie może ponownie uruchomić monitora zasobów.",
   "1a7617a039b685ae": ["Zamknąć terminal \\\"", ["label"], "\\\"?"],
   "6d38a02add68cecc": "To zatrzyma uruchomiony proces i wyczyści jego historię.",
   "856b41668d12d886": [
@@ -14757,7 +14771,17 @@
   "ec4bf0bce12d6b9c": "Podlinkowywanie...",
   "3e42814d5a07cf27": "Podlinkuj",
   "2fa87a620c5db1e0": "Podlinkuj pull requesta",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " chce scalić do ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " chce scalić do ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Nie udało się zapisać dostępu opiekuna",
   "0132728080519974": [
     "Nie udało się skopiować linku do ",
@@ -16610,7 +16634,14 @@
   "90084d8fffa782d8": "Powiązane przez Ciebie",
   "d7ed527e069220cf": "Utworzone z tego wątku",
   "8f6d43742110dd63": "Powiązane przez agenta",
-  "a3d03da7c8b9912e": ["powiązano", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "powiązano",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Znalezione w stacku",
   "edd5611a96a67013": "Odrzucone",
   "3d6039f3e56f6448": "Oczekiwanie na stan hosta",
@@ -17386,7 +17417,12 @@
     [
       "count",
       "plural",
-      { "few": "sekundy", "many": "sekund", "one": "sekunda", "other": "sekundy" }
+      {
+        "few": "sekundy",
+        "many": "sekund",
+        "one": "sekunda",
+        "other": "sekundy"
+      }
     ]
   ],
   "ec045fc4902f8611": "Interwał sprawdzania stanu dostawcy",
@@ -19895,185 +19931,11 @@
   "23fe7d8dce85d3f8": [["value"], "h"],
   "2c50aed59a4f08c7": [["value"], " min"],
   "7fd6e543b3d475d1": [["value"], " godz."],
-  "f0d5a188e60dd51a": "Próbkowanie na żądanie",
-  "b0e5817c14c6f615": ["Próbkowanie co ", ["ms"], " ms"],
-  "bc3ae76f5d649085": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Próbkowanie co ", ["seconds"], " sekundy"],
-        "many": ["Próbkowanie co ", ["seconds"], " sekund"],
-        "one": ["Próbkowanie co ", ["seconds"], " sekundę"],
-        "other": ["Próbkowanie co ", ["seconds"], " sekund"]
-      }
-    ]
-  ],
-  "cd6365e44b23b972": "Proces potomny backendu",
-  "34ec2921ef755336": "Electron main",
-  "400a0f9306c4cf67": "Renderer",
-  "c087e1da0dc9378b": "Electron utility",
-  "3cbac41eddac50a5": "Monitor",
-  "82d18b1120d49c38": "Proces T3",
-  "addc78bb457301d6": "Bajty pamięci masowej",
-  "dbcb24b060cb8669": "Bajty logiczne",
-  "002cdca641ce0cb6": "Wszystkie bajty we/wy",
-  "890cdce94f210444": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [["count"], " procesy"],
-        "many": [["count"], " procesów"],
-        "one": [["count"], " proces"],
-        "other": [["count"], " procesów"]
-      }
-    ]
-  ],
-  "5fe784fb6801ba4f": "Odczyt",
-  "5a79186d58d2f394": "Zapis",
-  "bfbd9339bbb8bc6f": "Dostępne, gdy ta strona działa w aplikacji komputerowej.",
-  "7c2af1631c00a70c": "Brak zgłoszonych błędów",
-  "84b785a582146047": "Tylko na komputerze",
-  "d280ae3fc4102c9a": "Okres historii zasobów",
-  "86df38f50d2697fb": ["Średnia CPU ", ["percent"], "%"],
-  "ede60430012b40b4": ["Szczyt CPU ", ["percent"], "%"],
-  "01b253117b8dcb05": ["Odczyt ", ["bytes"]],
-  "0c7c6c3323a52183": ["Zapis ", ["bytes"]],
-  "535cb487d450fe34": ["Nie udało się wysłać ", ["signal"], " do procesu ", ["pid"], "."],
-  "d040286bf20644ef": "Nie udało się ponownie uruchomić monitora zasobów",
-  "f94c2d5136c941af": "Ponowna próba monitora zasobów nie powiodła się.",
   "345fbffb71874948": "Monitor zasobów",
-  "de88fdf186ec8b40": "Natywny",
-  "77232d220989c075": "Odśwież telemetrię zasobów",
-  "63465c1f505a3c48": "Próbkowanie co ...",
-  "2239185717223c28": "Bieżące CPU",
-  "7812c7250b6052ed": [["time"], " zaobserwowanego czasu CPU"],
-  "b2e781a16a10fab0": "Pamięć rezydentna",
-  "ff097ebd905d7fb3": [["bytes"], " łącznych szczytów procesów"],
-  "89029e4359b769eb": "Liczba procesów",
-  "ecdd00d990af612d": [
-    [
-      "processStarts",
-      "plural",
-      {
-        "few": [["processStarts"], " uruchomienia"],
-        "many": [["processStarts"], " uruchomień"],
-        "one": [["processStarts"], " uruchomienie"],
-        "other": [["processStarts"], " uruchomień"]
-      }
-    ],
-    " · ",
-    [
-      "processExits",
-      "plural",
-      {
-        "few": [["processExits"], " zakończenia"],
-        "many": [["processExits"], " zakończeń"],
-        "one": [["processExits"], " zakończenie"],
-        "other": [["processExits"], " zakończeń"]
-      }
-    ]
-  ],
-  "f196ae267ebfc28d": "Przepustowość odczytu",
-  "bc4bdc80662d1fb0": [["bytes"], " zaobserwowano"],
-  "62069efb63b86588": "Przepustowość zapisu",
-  "4a51f2e6d1cc8bbd": "Limit prędkości CPU",
-  "27a4bccdad5ba120": ["Stan termiczny: ", ["thermalState"]],
-  "6849a0697389b2f1": "Backend + agenci",
-  "71161303bb545023": "Narzut monitora",
   "d6bc87fc6d14aa0f": "Host i zbieranie",
-  "5f25e02b74f0faf2": "Źródło zasilania",
-  "d2163c2201ff8bd5": "Bateria",
-  "422555fc3d8132fd": "Zasilanie zewnętrzne",
-  "964dfac8128e3c84": "Tryb oszczędzania energii",
-  "d5042c871aa6729a": "Włączone",
-  "e42fd25c651cf773": "Wyłączone",
-  "8d60a0a27c146cab": "Bezczynny",
-  "2cca418a60f63106": "Aktywny",
-  "e55b6868eba798d4": "Sesja",
-  "b0e31fd17b86d6cb": "Uspiony",
-  "9119efe941b9fc8c": "Zablokowany",
-  "70088606cb5fb2ec": "Odblokowany",
-  "96a9ccd6e9470b62": "Termiczny",
-  "ce00692a2d8e4fd6": "Natywny monitor procesów",
-  "80912ab954e56b70": "Główny proces Electrona",
-  "118c91c9bd1d0bd3": "Czas zbierania",
-  "94619d8024241268": "Skanowanie procesów",
-  "58eacccf4f9beae1": [["retained"], "/", ["scanned"], " zachowano"],
-  "b827f227bca31cd9": "Niedostępny",
-  "4e7ae2fa84e3341d": "Sidecar",
-  "7e1a2c0ff8376354": "Ponowne uruchomienia",
   "80d7f39019e4e48e": "Oś czasu zasobów",
   "06d87201cb53cc1f": "Drzewo procesów na żywo",
   "306998211e8d0b54": "We/wy instrumentowanej aplikacji",
-  "f1e633aa8e6549b3": "Oczekiwanie na próbkę",
-  "42a45d7d7b15a0df": [
-    "Zaktualizowano",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    " ",
-    "temu"
-  ],
-  "1bccddb2dd8150c9": [
-    "Zaktualizowano",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "33822b085993c953": "Średnia CPU",
-  "0e7c0560ff9ac6b8": "Odczyty we/wy",
-  "2fcfa3bcdca57076": "Zapisy we/wy",
-  "d9da39b1e9b26f71": "Kategoria",
-  "29f12928c6d2982d": "Odczyt/s",
-  "65714e6054512281": "Zapis/s",
-  "07907e17fcc4625b": "Odczyt łącznie",
-  "e0191eb096848be5": "Zapis łącznie",
-  "8799017564b99353": "Oczekiwanie na natywny monitor procesów.",
-  "1cb10014a915111e": "Szczytowe CPU",
-  "33fbdf6330826565": "Szczytowa pamięć",
-  "6cd3e5943e8d66ff": "Odczyt",
-  "e8dc787924305b25": "Zapis",
-  "9eaae4f44b451990": "Próbki",
-  "965a5499763f144d": "Brak zachowanych próbek procesów w tym oknie.",
-  "0922aa905447181f": "Komponent",
-  "98fec1323ce0335d": "Operacja",
-  "5b70ee26739beb98": "Odczyt logiczny",
-  "09f953fdaf9ef91f": "Zapis logiczny",
-  "cd6fd6913adfa373": "Liczba",
-  "4d05417a58dd4fc2": "Nie zarejestrowano jeszcze żadnego instrumentowanego we/wy aplikacji.",
-  "ca04162de1fbce83": "Odśwież migawkę telemetrii",
-  "2b067fba95e3312b": "Ślad systemu T3",
-  "68adbf70a881158a": "Dynamiczne natywne liczniki dla serwera, dostawców, terminali, procesów aplikacji komputerowej i samego monitora.",
-  "d8aa38c63052c605": "Ponów monitor",
-  "1486685f8451aff4": "Stan hosta",
-  "2b6bbe7a4156f7e9": "Sygnały hosta aplikacji komputerowej nie są połączone",
-  "1be5381706b2bf35": "Stan zasilania, bezczynności, blokady i termiczny dostarcza host aplikacji komputerowej. Telemetria procesów pozostaje w pełni aktywna w tej sesji przeglądarki.",
-  "b9970e402f49bfc4": "Kondycja zbierania",
-  "a18608b4e604c90f": "Oczekiwanie na kondycję kolektora.",
-  "ebd63e7a302c5790": [
-    "Tożsamość: ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": "PID + start time"
-    }
-  ],
-  "e3f32bcf2e8f7f4e": "Bajty logiczne według operacji",
-  "1f9cf5bf4b81c465": "Natywne liczniki wskazują, który proces odczytuje lub zapisuje. Te liczniki na poziomie aplikacji wskazują znane operacje T3, dzięki czemu skoki procesów można powiązać z konkretnymi ścieżkami trwałości i logowania.",
   "e3349eb2353ee27c": "Zatwierdzanie nowych urządzeń jest wyłączone, więc odwołane urządzenie zalogowane do Twojego konta T3 Connect może połączyć się ponownie samodzielnie.",
   "080160002915c666": "Wymagaj zatwierdzenia nowych urządzeń",
   "73dd0f86f5363431": "Urządzenie musi zostać tu zatwierdzone, zanim będzie mogło połączyć się ponownie.",
@@ -25391,8 +25253,21 @@
   "a0a40e4f3b7652dd": [["label"], ": wpisy"],
   "6bfbb7478e35f0f6": "słownik",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" przez ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " przez ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Nie udało się wstawić instrukcji umiejętności. Wybierz kompletny, czytelny lokalny plik umiejętności.",
   "215ec8bfe5df602c": "Nadal trwa wstawianie instrukcji umiejętności do tej wiadomości.",
