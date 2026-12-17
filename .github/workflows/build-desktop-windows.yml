@@ -1,0 +1,76 @@
+name: Build desktop (Windows)
+
+# Slim Windows desktop build: the NSIS installer for the lean branch (no cloud,
+# no telemetry, no resource monitor at runtime; unsigned). One runner does what
+# release-desktop.yml splits across jobs: its own JS bundle, Rust resource
+# monitor, and packaging via scripts/build-desktop-artifact.ts. Push to lean-t3
+# or a v* tag uploads the installer as a workflow artifact.
+
+on:
+  push:
+    branches: [lean-t3]
+    tags: [v*]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-desktop-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build desktop win-x64
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          # .repos/ is a large vendored checkout we don't need to build.
+          sparse-checkout: |
+            /*
+            !/.repos/
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@250f29ce396baf5e8f24498e17c0dfdebabc26eb
+        with:
+          node-version-file: package.json
+          cache: false
+          run-install: false
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+        with:
+          toolchain: stable
+
+      - name: Install
+        run: vp install
+
+      - name: Resolve desktop version
+        id: desktop_version
+        shell: bash
+        run: |
+          version="$(node -p 'require("./apps/desktop/package.json").version')"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build desktop artifact
+        env:
+          T3CODE_TELEMETRY_CHANNEL: dev
+        run: |
+          node scripts/build-desktop-artifact.ts \
+            --platform win \
+            --target nsis \
+            --arch x64 \
+            --build-version "${{ steps.desktop_version.outputs.version }}" \
+            --output-dir release-desktop \
+            --verbose
+
+      - name: Upload installer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: t3-desktop-win32-x64
+          path: release-desktop/*
+          if-no-files-found: error
