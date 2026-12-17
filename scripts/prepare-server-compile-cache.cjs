@@ -15,6 +15,13 @@ module.exports = async ({ appOutDir, electronPlatformName, arch, packager }) => 
     console.log("[server-compile-cache] Skipping untrusted bundle");
     return;
   }
+  // The lean build's prepared cache grew past the packaged-payload file
+  // budget (every runtime-resolved module adds a file); trade the startup
+  // bytecode cache for the budget instead of raising the limit.
+  if (process.env.T3CODE_DESKTOP_SKIP_COMPILE_CACHE === "true") {
+    console.log("[server-compile-cache] Skipping prepared bytecode cache");
+    return;
+  }
   const targetArch = ["ia32", "x64", "armv7l", "arm64", "universal"][arch];
   const runsWithRosetta =
     electronPlatformName === "darwin" &&
