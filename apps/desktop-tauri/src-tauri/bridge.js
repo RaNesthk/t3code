@@ -9,6 +9,7 @@
 
   // Console and uncaught failures travel to the shell's stderr for proof runs.
   const report = (line) => {
+    if (window.__T3_LEAN_DEBUG !== true) return;
     try {
       invoke("web_log", { line });
     } catch {
@@ -44,14 +45,33 @@
       originalLevel(...args);
     };
   }
+  const fmt = (arg) => {
+    if (arg instanceof Error) return arg.stack ?? String(arg);
+    if (arg === null || arg === undefined) return String(arg);
+    if (typeof arg !== "object") return String(arg);
+    let json = null;
+    try {
+      json = JSON.stringify(arg);
+    } catch {
+      json = null;
+    }
+    if (json !== null && json !== "{}") return json;
+    let keys = [];
+    try {
+      keys = Object.keys(arg);
+    } catch {
+      keys = [];
+    }
+    return `obj{${keys.join(",")}} name=${String(arg.name)} msg=${String(arg.message)}`;
+  };
   const original = console.error.bind(console);
   const originalWarn = console.warn.bind(console);
   console.warn = (...args) => {
-    report(args.map((arg) => (arg instanceof Error ? arg.stack : String(arg))).join(" "));
+    report(args.map(fmt).join(" "));
     originalWarn(...args);
   };
   console.error = (...args) => {
-    report(args.map((arg) => (arg instanceof Error ? arg.stack : String(arg))).join(" "));
+    report(args.map(fmt).join(" "));
     original(...args);
   };
   window.addEventListener("unhandledrejection", (event) => {
@@ -68,7 +88,19 @@
   const list = () => Promise.resolve([]);
   const object = () => Promise.resolve({});
   const unsub = () => () => {};
-  const bearerToken = () => invoke("local_environment_bearer_token");
+  const bearerToken = () => {
+    report("bearer-token invoke");
+    return invoke("local_environment_bearer_token").then(
+      (v) => {
+        report("bearer-token ok " + String(v).slice(0, 8));
+        return v;
+      },
+      (e) => {
+        report("bearer-token err " + String(e));
+        throw e;
+      },
+    );
+  };
   const bootstraps = () => [
     {
       id: "primary",
