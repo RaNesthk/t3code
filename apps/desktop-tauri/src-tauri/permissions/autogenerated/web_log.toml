@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-web-log"
+description = "Enables the web_log command without any pre-configured scope."
+commands.allow = ["web_log"]
+
+[[permission]]
+identifier = "deny-web-log"
+description = "Denies the web_log command without any pre-configured scope."
+commands.deny = ["web_log"]

@@ -1,0 +1,14 @@
+{
+  "name": "@t3tools/desktop-tauri",
+  "version": "0.1.16",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "test": "vp test run --passWithNoTests"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.0"
+  }
+}

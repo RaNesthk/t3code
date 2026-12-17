@@ -1,0 +1,19 @@
+{
+  "identifier": "main",
+  "description": "Lean desktop shell: sidecar navigation, tray menu, opener, shell commands.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "opener:allow-open-url",
+    "allow-app-branding",
+    "allow-open-external",
+    "allow-quit-app",
+    "allow-local-environment-bearer-token",
+    "allow-web-log"
+  ],
+  "remote": {
+    "urls": ["http://127.0.0.1:*", "http://localhost:*"]
+  }
+}

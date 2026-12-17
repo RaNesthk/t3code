@@ -51,3 +51,5 @@ node_modules/
 .pnpm-store/
 
 /packages/ssh/.ssh-launcher-test-*/
+apps/server-rs/target/
+apps/desktop-tauri/src-tauri/target/
