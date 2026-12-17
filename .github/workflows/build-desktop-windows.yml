@@ -57,6 +57,7 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Build desktop artifact
+        shell: bash
         env:
           T3CODE_TELEMETRY_CHANNEL: dev
         run: |
