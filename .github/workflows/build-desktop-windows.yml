@@ -76,16 +76,24 @@ jobs:
       - name: List packaged payload
         shell: bash
         run: |
-          tmp="$(cygpath -u "$RUNNER_TEMP")"
-          stage="$(find "$tmp" -maxdepth 1 -type d \
-            -name 't3code-desktop-win-stage-*' | sort | tail -1)"
+          stage="$(node -e '
+            const fs = require("node:fs");
+            const os = require("node:os");
+            const path = require("node:path");
+            const dir = os.tmpdir();
+            const names = fs.readdirSync(dir);
+            const hits = names.filter((n) => n.startsWith("t3code-"));
+            const stage = hits.sort().pop();
+            console.log(stage ? path.join(dir, stage) : "");
+          ')"
           dist="$stage/app/dist"
+          node -p 'require("os").tmpdir()' > payload-listing.txt
           {
             find "$dist" -maxdepth 1 -mindepth 1 -printf '%p\n'
             find "$dist"/*-unpacked -type f -printf '%p\n' |
               sed "s|.*-unpacked/||" | cut -d/ -f1-2 |
               sort | uniq -c | sort -rn
-          } > payload-listing.txt
+          } >> payload-listing.txt
           head -60 payload-listing.txt
 
       - name: Upload payload listing
