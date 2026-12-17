@@ -225,13 +225,20 @@ pub async fn upgrade(
                                         }
                                         m => json!({
                                             "_tag": "Failure",
-                                            "cause": {
-                                                "_tag": "EnvironmentInternalError",
-                                                "code": "internal_error",
-                                                "reason": "internal_error",
-                                                "detail": format!("lean service: `{m}` is not implemented yet"),
-                                                "traceId": "lean",
-                                            },
+                                            "cause": [
+                                                {
+                                                    "_tag": "Fail",
+                                                    "error": {
+                                                        "_tag": "EnvironmentInternalError",
+                                                        "code": "internal_error",
+                                                        "reason": "internal_error",
+                                                        "detail": format!(
+                                                            "lean service: `{m}` is not implemented yet"
+                                                        ),
+                                                        "traceId": "lean",
+                                                    },
+                                                },
+                                            ],
                                         }),
                                     };
                                     if socket
