@@ -6,9 +6,21 @@ edition = "2021"
 
 [dependencies]
 axum = { version = "0.8", features = ["ws"] }
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+futures-util = "0.3"
+hmac = "0.12"
+ignore = "0.4"
+notify = "8"
+portable-pty = "0.9"
+rand = "0.9"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
 rusqlite = { version = "0.32", features = ["bundled"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+sha2 = "0.10"
+sysinfo = "0.33"
 tokio = { version = "1", features = [
   "rt-multi-thread",
   "macros",
@@ -16,7 +28,19 @@ tokio = { version = "1", features = [
   "io-util",
   "time",
   "sync",
+  "process",
+  "fs",
+  "signal",
 ] }
+tower-http = { version = "0.6", features = [
+  "cors",
+  "compression-gzip",
+  "compression-br",
+  "compression-deflate",
+  "decompression-gzip",
+] }
+uuid = { version = "1", features = ["v4"] }
 
 [dev-dependencies]
+tokio-tungstenite = "0.29"
 tower = { version = "0.5", features = ["util"] }
